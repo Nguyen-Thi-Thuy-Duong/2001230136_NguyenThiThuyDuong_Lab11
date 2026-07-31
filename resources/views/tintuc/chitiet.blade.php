@@ -60,7 +60,7 @@
                             <div class="card h-100 shadow-sm border-0">
                                 <div class="card-body p-3">
                                     <h6 class="card-title fw-bold mb-2">
-                                        <a href="{{ route('tin.show', $item->id) }}" class="text-decoration-none text-dark">
+                                        <a href="{{ route('tin.show', $item->slug) }}" class="text-decoration-none text-dark">
                                             {{ $item->tieude }}
                                         </a>
                                     </h6>

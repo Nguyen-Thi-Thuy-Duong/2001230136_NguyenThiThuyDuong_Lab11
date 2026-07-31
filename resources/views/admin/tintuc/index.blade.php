@@ -53,7 +53,7 @@
                                 <img src="{{ asset('images/news/' . ($tin->hinhanh ?? 'no-image.jpg')) }}" class="rounded object-cover" style="width: 70px; height: 50px;" alt="{{ $tin->tieude }}" onerror="this.src='{{ asset('images/news/no-image.jpg') }}'">
                             </td>
                             <td>
-                                <a href="{{ route('tin.show', $tin->id) }}" target="_blank" class="fw-bold text-dark text-decoration-none d-block">
+                                <a href="{{ route('tin.show', $tin->slug) }}" target="_blank" class="fw-bold text-dark text-decoration-none d-block">
                                     {{ $tin->tieude }}
                                 </a>
                                 @if($tin->danhMuc)

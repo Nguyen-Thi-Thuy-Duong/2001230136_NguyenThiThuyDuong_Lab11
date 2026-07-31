@@ -36,9 +36,9 @@ class TinTucController extends Controller
         return view('tintuc.index', compact('dsTin', 'dsDanhMuc', 'selectedCategory', 'keyword', 'tinMoiNhat'));
     }
 
-    public function show($id)
+    public function show($slug)
     {
-        $tin = TinTuc::with('danhMuc')->findOrFail($id);
+        $tin = TinTuc::with('danhMuc')->where('slug', $slug)->firstOrFail();
 
         $tinLienQuan = TinTuc::where('id', '!=', $tin->id)
             ->where(function ($q) use ($tin) {
@@ -62,8 +62,9 @@ class TinTucController extends Controller
         return view('tintuc.chitiet', compact('tin', 'tinLienQuan', 'dsDanhMuc'));
     }
 
-    public function danhMuc($id)
+    public function danhMuc($slug)
     {
-        return redirect()->route('tin.index', ['danh_muc' => $id]);
+        $dm = DanhMuc::where('slug', $slug)->firstOrFail();
+        return redirect()->route('tin.index', ['danh_muc' => $dm->id]);
     }
 }

@@ -29,7 +29,7 @@
             </div>
             <div class="list-group list-group-flush">
                 @foreach($tinMoiNhat as $item)
-                    <a href="{{ route('tin.show', $item->id) }}" class="list-group-item list-group-item-action py-3">
+                    <a href="{{ route('tin.show', $item->slug) }}" class="list-group-item list-group-item-action py-3">
                         <div class="fw-semibold text-dark mb-1 hover-primary" style="font-size: 0.95rem;">
                             {{ $item->tieude }}
                         </div>

@@ -43,10 +43,19 @@
                 </div>
             </form>
 
-            <div class="d-flex align-items-center">
-                <a href="{{ route('admin.tin.index') }}" class="btn btn-outline-warning btn-sm fw-semibold">
-                    ⚙️ Quản trị (Admin)
-                </a>
+            <div class="d-flex align-items-center gap-2">
+                @auth
+                    <span class="text-light small me-2">Chào, {{ auth()->user()->name }}</span>
+                    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-warning btn-sm fw-semibold">
+                        ⚙️ Quản trị
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="d-inline mb-0">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-light btn-sm">Đăng xuất</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm fw-semibold">Đăng nhập</a>
+                @endauth
             </div>
         </div>
     </div>
